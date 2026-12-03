@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pl" data-bs-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CEGŁA | Katalog zdjęć</title>
+<link rel="stylesheet" href="/vendor/bootstrap.min.css">
+<link rel="stylesheet" href="/catalog/catalog.css">
+<script src="/catalog/catalog.js" defer></script>
+</head>
+<body>
+<nav class="navbar border-bottom bg-body-tertiary"><div class="container gap-2 flex-wrap">
+<a class="navbar-brand fw-bold" href="/catalog">CEGŁA <span class="text-secondary fw-normal">/ katalog</span></a>
+<div class="d-flex gap-2 flex-wrap"><a class="btn btn-outline-secondary" href="/">Panel kamery</a><a class="btn btn-outline-light" href="/catalog">Lista zdjęć</a><a class="btn btn-warning" href="/catalog/new">+ Dodaj wpis</a></div>
+</div></nav>
+<main class="container py-4 py-md-5">
+<div id="notice" role="alert" class="alert d-none"></div>
+<div id="loading" class="d-flex align-items-center gap-2" role="status"><span class="spinner-border spinner-border-sm"></span> Ładowanie…</div>
+<section id="list-view" hidden>
+<header class="mb-4"><p class="text-warning text-uppercase small fw-semibold mb-1">Lokalna biblioteka</p><h1>Katalog zdjęć</h1><p class="text-body-secondary">Porządkuj zdjęcia z kamery, dodawaj opisy i oznaczaj ulubione.</p></header>
+<form id="filter" class="row g-2 align-items-end mb-4"><div class="col-12 col-md-7"><label for="search" class="form-label">Szukaj</label><input id="search" class="form-control" placeholder="Tytuł, opis, nazwa pliku"></div><div class="col-auto"><div class="form-check mb-2"><input type="checkbox" id="favorites" class="form-check-input"><label class="form-check-label" for="favorites">Tylko ulubione</label></div></div><div class="col-auto"><button class="btn btn-outline-light">Filtruj</button></div></form>
+<div id="items" class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-3"></div><p id="empty" class="text-body-secondary mt-3" hidden>Brak wpisów. Dodaj zdjęcie z pamięci kamery lub zmień filtry.</p>
+</section>
+<section id="form-view" hidden>
+<a href="/catalog" class="link-secondary">← Wróć do katalogu</a><h1 id="form-heading" class="mt-3">Dodaj zdjęcie do katalogu</h1>
+<div class="row g-4 mt-1"><div class="col-12 col-lg-5" id="preview-col" hidden><div class="card overflow-hidden"><img id="photo" class="img-fluid catalog-preview" alt="Zdjęcie z katalogu"><div id="image-missing" class="card-body text-body-secondary" hidden>Oryginalny plik nie jest dostępny.</div><div class="card-body small text-body-secondary" id="photo-info"></div></div></div>
+<div class="col-12 col-lg-7"><form id="editor" class="card card-body" novalidate>
+<div id="file-field" class="mb-3"><label for="file" class="form-label">Zdjęcie z pamięci kamery</label><select class="form-select" id="file" required></select><div class="invalid-feedback" id="fileName-error">Wybierz zdjęcie.</div><div class="form-text">Zrób zdjęcie w panelu kamery lub umieść plik JPG, PNG albo BMP w katalogu zdjęć. Wpis nie kopiuje pliku.</div></div>
+<div class="mb-3"><label for="title" class="form-label">Tytuł</label><input id="title" class="form-control" required maxlength="100"><div class="invalid-feedback" id="title-error">Wprowadź tytuł (1–100 znaków).</div></div>
+<div class="mb-3"><label for="description" class="form-label">Opis</label><textarea id="description" class="form-control" rows="4" maxlength="500"></textarea><div class="invalid-feedback" id="description-error">Maksymalnie 500 znaków.</div></div>
+<div class="form-check mb-3"><input type="checkbox" id="favorite" class="form-check-input"><label for="favorite" class="form-check-label">Ulubione</label></div>
+<div class="d-flex flex-wrap gap-2"><button id="save" class="btn btn-warning" type="submit">Zapisz</button><a href="/catalog" class="btn btn-outline-secondary">Anuluj</a><button type="button" class="btn btn-outline-danger ms-md-auto" id="delete" hidden>Usuń wpis</button></div>
+<p class="form-text mt-3 mb-0">Usunięcie wpisu nie usuwa oryginalnego zdjęcia. Fizyczne pliki usuwa się w dotychczasowej galerii kamery.</p>
+</form></div></div>
+</section>
+</main>
+<template id="item-template"><div class="col"><article class="card h-100 overflow-hidden"><img class="card-img-top catalog-thumb" alt="" loading="lazy"><div class="card-body"><h2 class="h5 card-title text-break"></h2><p class="card-text text-body-secondary text-break"></p><span class="badge text-bg-warning" hidden>Ulubione</span></div><div class="card-footer d-flex justify-content-between align-items-center gap-2"><small class="text-body-secondary text-break"></small><a class="btn btn-sm btn-outline-light flex-shrink-0">Szczegóły</a></div></article></div></template>
+</body></html>

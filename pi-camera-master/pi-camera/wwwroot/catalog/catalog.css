@@ -1,0 +1,4 @@
+[hidden] { display: none !important; }
+.catalog-thumb { height: 190px; object-fit: cover; background: #222; }
+.catalog-preview { width: 100%; max-height: 480px; object-fit: contain; background: #222; }
+.card-text { white-space: pre-wrap; overflow-wrap: anywhere; }

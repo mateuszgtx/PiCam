@@ -1,0 +1,17 @@
+# Dane lokalne i poufne
+.env
+.env.*
+!.env.example
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+*.pfx
+*.keystore
+*.jks
+**/demo-media/
+**/artifacts/
+**/[Bb]in/
+**/[Oo]bj/
+**/publish/
+**/.vs/

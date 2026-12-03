@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="pi-camera/pi-camera.csproj" />
+  <Project Path="pi-camera.Tests/pi-camera.Tests.csproj" />
+</Solution>
